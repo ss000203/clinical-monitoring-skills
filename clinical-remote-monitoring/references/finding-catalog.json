@@ -1,0 +1,542 @@
+{
+  "version": "3.0.0",
+  "description": "远程监查标准问题字典（v3.0）：固化各规则子类的规范标签、基准问题程度与默认不符合核查要点条款。偏离基准程度或默认条款时须在 finding 中填写 override_reason。",
+  "banned_vague_labels": [
+    "记录不一致",
+    "数据不一致",
+    "信息不一致",
+    "数据异常",
+    "记录异常",
+    "信息异常",
+    "数据有误",
+    "存在问题",
+    "数据有问题"
+  ],
+  "entries": {
+    "01_ae_missing_field": {
+      "rule": "01",
+      "label": "AE信息缺失",
+      "default_severity": "轻微",
+      "escalation_note": "缺失关键安全性字段（如开始日期、严重程度、相关性、SAE标记）且无法从备注确认时可升为中度",
+      "default_clauses": [
+        {
+          "id": "三(三)3(2)",
+          "summary": "AE记录完整性待核实",
+          "basis": "AE/SAE应及时完整记录发生时间、严重程度、相关性、措施及转归等关键信息"
+        }
+      ]
+    },
+    "01_ae_unclear_diagnosis": {
+      "rule": "01",
+      "label": "临床诊断不明确",
+      "default_severity": "轻微",
+      "default_clauses": [
+        {
+          "id": "三(三)3(2)",
+          "summary": "AE诊断术语规范性待核实",
+          "basis": "AE事件名称应准确反映临床诊断、症状或体征"
+        }
+      ]
+    },
+    "02_ae_date_outcome_conflict": {
+      "rule": "02",
+      "label": "AE日期与转归矛盾",
+      "default_severity": "轻微",
+      "default_clauses": [
+        {
+          "id": "三(三)3(2)",
+          "summary": "AE转归与结束日期记录一致性待核实",
+          "basis": "AE发生及结束时间与转归状态应记录一致"
+        }
+      ]
+    },
+    "03_ae_dose_phase_mismatch": {
+      "rule": "03",
+      "label": "AE剂次或阶段不符",
+      "default_severity": "轻微",
+      "default_clauses": [
+        {
+          "id": "三(三)3(2)",
+          "summary": "AE发生时间与剂次阶段归属待核实",
+          "basis": "AE发生时间、剂次与阶段归属应与实际接种记录一致"
+        }
+      ]
+    },
+    "03_ae_before_first_vaccination": {
+      "rule": "03",
+      "label": "AE早于首次接种",
+      "default_severity": "中度",
+      "default_clauses": [
+        {
+          "id": "三(三)3(2)",
+          "summary": "AE与既往病史归属界定待核实",
+          "basis": "早于首次接种的事件需核实属既往病史还是日期录错，避免混淆基线与试验期安全性数据"
+        }
+      ]
+    },
+    "04_ae_grading_questionable": {
+      "rule": "04",
+      "label": "AE分级依据不足",
+      "default_severity": "轻微",
+      "escalation_note": "涉及3—4级严重不良事件低估或高估影响安全性评估时可升为中度",
+      "default_clauses": [
+        {
+          "id": "三(三)3(2)",
+          "summary": "AE严重程度分级依据待核实",
+          "basis": "AE严重程度分级应符合项目方案分级标准并有临床记录支持"
+        }
+      ]
+    },
+    "05_ae_causality_insufficient": {
+      "rule": "05",
+      "label": "相关性依据不足",
+      "default_severity": "轻微",
+      "escalation_note": "涉及SAE或≥3级AE缺乏相关性判定依据时可升为中度",
+      "default_clauses": [
+        {
+          "id": "三(三)3(2)",
+          "summary": "AE相关性判定依据待补充",
+          "basis": "AE与试验疫苗相关性判定应有充分临床依据或替代病因支持"
+        }
+      ]
+    },
+    "06_ae_duplicate": {
+      "rule": "06",
+      "label": "AE疑似重复",
+      "default_severity": "轻微",
+      "default_clauses": [
+        {
+          "id": "三(三)4(4)",
+          "summary": "AE记录疑似重复待核实",
+          "basis": "CRF中AE记录应与源数据一致，避免同一事件重复录入"
+        }
+      ]
+    },
+    "07_history_aggravation_unrecorded": {
+      "rule": "07",
+      "label": "既往病史加重未录AE",
+      "default_severity": "中度",
+      "default_clauses": [
+        {
+          "id": "三(三)3(2)",
+          "summary": "既往疾病加重后AE记录完整性待核实",
+          "basis": "试验期间既往疾病加重且符合方案记录要求时应及时完整记录为AE"
+        }
+      ]
+    },
+    "08_sae_field_conflict": {
+      "rule": "08",
+      "label": "SAE字段矛盾",
+      "default_severity": "中度",
+      "default_clauses": [
+        {
+          "id": "三(三)3(2)",
+          "summary": "AE表中SAE标记与专属字段一致性待核实",
+          "basis": "AE表中SAE标记及其发生日期、结束日期、分类等专属字段应完整且一致"
+        }
+      ]
+    },
+    "09_med_missing_field": {
+      "rule": "09",
+      "label": "合并用药信息缺失",
+      "default_severity": "轻微",
+      "default_clauses": [
+        {
+          "id": "三(三)2(4)",
+          "summary": "合并用药记录完整性待核实",
+          "basis": "合并用药的名称、起止日期、适应症、给药途径、剂量及频次应按要求完整记录"
+        }
+      ]
+    },
+    "09_med_name_irregular": {
+      "rule": "09",
+      "label": "药名不规范",
+      "default_severity": "轻微",
+      "default_clauses": [
+        {
+          "id": "三(三)2(4)",
+          "summary": "合并用药名称记录规范性待核实",
+          "basis": "合并用药应准确记录药品通用名称，避免仅写药物类别或不明缩写"
+        }
+      ]
+    },
+    "09_med_unit_error": {
+      "rule": "09",
+      "label": "剂量单位错误",
+      "default_severity": "轻微",
+      "default_clauses": [
+        {
+          "id": "三(三)2(4)",
+          "summary": "合并用药剂量单位规范性待核实",
+          "basis": "合并用药剂量及单位应与剂型一致并规范填写"
+        }
+      ]
+    },
+    "09_med_dose_outlier": {
+      "rule": "09",
+      "label": "剂量量级异常",
+      "default_severity": "轻微",
+      "escalation_note": "若核实确属显著超量或存在儿童用药安全风险可升为中度",
+      "default_clauses": [
+        {
+          "id": "三(三)4(1)",
+          "summary": "合并用药剂量与原始医嘱一致性待核实",
+          "basis": "剂量明显偏离常规或同人既往用量，需核对原始医嘱确保数据可靠可追溯"
+        }
+      ]
+    },
+    "09_med_route_conflict": {
+      "rule": "09",
+      "label": "给药途径矛盾",
+      "default_severity": "轻微",
+      "escalation_note": "若实际发生错误给药途径危及受试者安全可升为中度或严重",
+      "default_clauses": [
+        {
+          "id": "三(三)2(4)",
+          "summary": "合并用药剂型与给药途径一致性待核实",
+          "basis": "合并用药给药途径应与药品剂型及实际医嘱一致"
+        }
+      ]
+    },
+    "09_med_other_route_unexplained": {
+      "rule": "09",
+      "label": "给药途径说明缺失",
+      "default_severity": "轻微",
+      "default_clauses": [
+        {
+          "id": "三(三)2(4)",
+          "summary": "合并用药其他给药途径说明完整性待核实",
+          "basis": "给药途径勾选“其他”时应补充具体给药途径说明"
+        }
+      ]
+    },
+    "09_med_safety_contraindication": {
+      "rule": "09",
+      "label": "用药安全性疑点",
+      "default_severity": "中度",
+      "default_clauses": [
+        {
+          "id": "三(三)2(4)",
+          "summary": "合并用药方案限制及用药安全性待核实",
+          "basis": "合并用药需符合方案禁用/限制要求及受试者年龄安全适用条件"
+        }
+      ]
+    },
+    "10_med_before_ae": {
+      "rule": "10",
+      "label": "用药早于AE开始",
+      "default_severity": "轻微",
+      "default_clauses": [
+        {
+          "id": "三(三)2(4)",
+          "summary": "合并用药与关联AE时间一致性待核实",
+          "basis": "针对AE使用的合并用药开始日期应与关联AE时间逻辑一致"
+        }
+      ]
+    },
+    "10_med_after_ae_end": {
+      "rule": "10",
+      "label": "用药晚于AE结束",
+      "default_severity": "轻微",
+      "default_clauses": [
+        {
+          "id": "三(三)2(4)",
+          "summary": "合并用药与关联AE时间一致性待核实",
+          "basis": "合并用药开始日期晚于所关联AE结束日期，需核实用药日期或关联事件"
+        }
+      ]
+    },
+    "10_med_end_over_7d": {
+      "rule": "10",
+      "label": "用药结束超7天",
+      "default_severity": "轻微",
+      "default_clauses": [
+        {
+          "id": "三(三)2(4)",
+          "summary": "合并用药与关联AE时间一致性待核实",
+          "basis": "合并用药结束日期超出关联AE结束后7天，需核实用药结束日期或事件转归"
+        }
+      ]
+    },
+    "10_med_ongoing_end_missing": {
+      "rule": "10",
+      "label": "用药结束日期缺失",
+      "default_severity": "轻微",
+      "default_clauses": [
+        {
+          "id": "三(三)2(4)",
+          "summary": "合并用药结束日期与持续状态待核实",
+          "basis": "关联AE已结束但合并用药仍标记持续或缺少结束日期，需核实实际停药时间"
+        }
+      ]
+    },
+    "10_med_indication_mismatch": {
+      "rule": "10",
+      "label": "用药与关联AE不符",
+      "default_severity": "轻微",
+      "default_clauses": [
+        {
+          "id": "三(三)2(4)",
+          "summary": "合并用药适应症与关联AE一致性待核实",
+          "basis": "合并用药适应症/药理用途应与所关联AE临床相符"
+        }
+      ]
+    },
+    "11_treatment_med_mismatch": {
+      "rule": "11",
+      "label": "治疗与用药不一致",
+      "default_severity": "轻微",
+      "escalation_note": "住院治疗完全漏录合并用药影响重大安全性事件完整性时升为中度",
+      "default_clauses": [
+        {
+          "id": "三(三)3(2)",
+          "summary": "AE治疗措施与合并用药记录一致性待核实",
+          "basis": "AE记录的治疗措施应与合并用药记录一致，避免漏录用药或误填未治疗"
+        }
+      ]
+    },
+    "12_med_duplicate": {
+      "rule": "12",
+      "label": "合并用药疑似重复",
+      "default_severity": "轻微",
+      "default_clauses": [
+        {
+          "id": "三(三)4(4)",
+          "summary": "合并用药记录疑似重复待核实",
+          "basis": "CRF中合并用药记录应与源数据一致，避免同一疗程重复录入"
+        }
+      ]
+    },
+    "13_icf_signer_issue": {
+      "rule": "13",
+      "label": "知情签署不符",
+      "default_severity": "中度",
+      "escalation_note": "仅属签署信息笔误且不影响有效授权时可降为轻微",
+      "default_clauses": [
+        {
+          "id": "三(三)1(3)",
+          "summary": "未成年人知情同意签署规范性待核实",
+          "basis": "未成年人等特殊人群知情同意书签署人及委托安排应符合GCP及方案要求"
+        }
+      ]
+    },
+    "13_icf_answer_issue": {
+      "rule": "13",
+      "label": "知情答复不当",
+      "default_severity": "中度",
+      "default_clauses": [
+        {
+          "id": "三(三)1(2)",
+          "summary": "知情同意疑问及研究者答复规范性待核实",
+          "basis": "知情同意过程中疑问记录应完整，研究者答复不得作无风险绝对保证或误导"
+        }
+      ]
+    },
+    "14_enrol_exclusion_mismatch": {
+      "rule": "14",
+      "label": "入选排除项不符",
+      "default_severity": "中度",
+      "escalation_note": "未实际误入组且仅属排除项勾选口径差异时可降为轻微",
+      "default_clauses": [
+        {
+          "id": "三(三)2(1)",
+          "summary": "未入选/未接种原因与排除标准勾选一致性待核实",
+          "basis": "筛选失败或未接种原因记录应与勾选排除标准项一致并有证据支持"
+        }
+      ]
+    },
+    "15_attribution_conflict": {
+      "rule": "15",
+      "label": "归属矛盾",
+      "default_severity": "轻微",
+      "escalation_note": "若证实跨受试者串录导致核心安全性或入组数据错误可升为中度",
+      "default_clauses": [
+        {
+          "id": "三(三)4(4)",
+          "summary": "记录归属与受试者身份一致性待核实",
+          "basis": "备注或偏离描述中的受试者身份信息应与行字段及入组记录一致"
+        }
+      ]
+    },
+    "15_deviation_cross_table_mismatch": {
+      "rule": "15",
+      "label": "偏离描述与记录不一致",
+      "default_severity": "轻微",
+      "default_clauses": [
+        {
+          "id": "三(三)2(5)",
+          "summary": "方案偏离/违背描述与对应业务表记录一致性待核实",
+          "basis": "方案偏离/违背描述中提及的事件应与对应业务表记录核对一致"
+        }
+      ]
+    },
+    "16_cvac_unit_or_dose_error": {
+      "rule": "16",
+      "label": "合并疫苗剂量单位错误",
+      "default_severity": "轻微",
+      "default_clauses": [
+        {
+          "id": "三(三)2(4)",
+          "summary": "合并疫苗接种剂量记录规范性待核实",
+          "basis": "合并疫苗接种剂量及单位应完整规范并与实际制剂一致"
+        }
+      ]
+    },
+    "16_cvac_route_or_name_error": {
+      "rule": "16",
+      "label": "合并疫苗信息矛盾",
+      "default_severity": "轻微",
+      "default_clauses": [
+        {
+          "id": "三(三)2(4)",
+          "summary": "合并疫苗名称及接种途径记录准确性待核实",
+          "basis": "合并疫苗名称、类型及接种途径应准确对应"
+        }
+      ]
+    },
+    "17_ae_not_recorded": {
+      "rule": "17",
+      "label": "AE未记录",
+      "default_severity": "中度",
+      "default_clauses": [
+        {
+          "id": "三(三)3(2)",
+          "summary": "AE/SAE记录完整性待核实",
+          "basis": "随访、留观或SAE一览表中0—30天内事件应完整同步记录于通用不良事件一览表"
+        }
+      ]
+    },
+    "17_sae_unmarked_in_ae": {
+      "rule": "17",
+      "label": "SAE未标记",
+      "default_severity": "中度",
+      "default_clauses": [
+        {
+          "id": "三(三)3(2)",
+          "summary": "通用AE表中SAE标记完整性待核实",
+          "basis": "SAE一览表对应事件在通用不良事件一览表中应正确标记为SAE"
+        }
+      ]
+    },
+    "17_sae_report_missing": {
+      "rule": "17",
+      "label": "SAE报告缺失",
+      "default_severity": "中度",
+      "default_clauses": [
+        {
+          "id": "三(三)3(3)",
+          "summary": "SAE报告完整性待核实",
+          "basis": "通用不良事件一览表标记为SAE的事件应在SAE一览表中有对应报告记录"
+        }
+      ]
+    },
+    "18_fu_mode_conflict": {
+      "rule": "18",
+      "label": "随访方式矛盾",
+      "default_severity": "轻微",
+      "default_clauses": [
+        {
+          "id": "三(三)2(4)",
+          "summary": "随访方式按方案实施及记录一致性待核实",
+          "basis": "访视方式应按方案实施并如实记录，面访记录与通话时间不应矛盾"
+        }
+      ]
+    },
+    "18_fu_mode_change_unexplained": {
+      "rule": "18",
+      "label": "面访变更未说明原因",
+      "default_severity": "轻微",
+      "default_clauses": [
+        {
+          "id": "三(三)2(4)",
+          "summary": "面访节点改为非面访原因说明待补充",
+          "basis": "方案要求面访节点改为非面访时应记录合理原因说明"
+        }
+      ]
+    },
+    "18_fu_target_questionable": {
+      "rule": "18",
+      "label": "随访对象疑问",
+      "default_severity": "轻微",
+      "default_clauses": [
+        {
+          "id": "三(三)2(4)",
+          "summary": "随访对象记录合规性待核实",
+          "basis": "婴儿电话随访或面访对象记录应符合实际监护人参与及方案访视程序要求"
+        }
+      ]
+    },
+    "19_diary_ae_mismatch": {
+      "rule": "19",
+      "label": "日记卡与AE不一致",
+      "default_severity": "轻微",
+      "default_clauses": [
+        {
+          "id": "三(三)4(4)",
+          "summary": "日记卡与通用AE记录一致性待核实",
+          "basis": "日记卡信息一览表0—14天标志应与通用不良事件一览表同剂次同阶段记录一致"
+        }
+      ]
+    },
+    "19_diary_med_mismatch": {
+      "rule": "19",
+      "label": "日记卡与合并用药不一致",
+      "default_severity": "轻微",
+      "default_clauses": [
+        {
+          "id": "三(三)4(4)",
+          "summary": "日记卡与合并用药记录一致性待核实",
+          "basis": "日记卡信息一览表0—14天标志应与合并用药一览表同剂次同阶段记录一致"
+        }
+      ]
+    },
+    "19_diary_cvac_mismatch": {
+      "rule": "19",
+      "label": "日记卡与合并疫苗不一致",
+      "default_severity": "轻微",
+      "default_clauses": [
+        {
+          "id": "三(三)4(4)",
+          "summary": "日记卡与合并疫苗记录一致性待核实",
+          "basis": "日记卡信息一览表0—14天标志应与合并疫苗一览表同剂次同阶段记录一致"
+        }
+      ]
+    },
+    "20_contact_ae_mismatch": {
+      "rule": "20",
+      "label": "联系卡与AE不一致",
+      "default_severity": "轻微",
+      "default_clauses": [
+        {
+          "id": "三(三)4(4)",
+          "summary": "联系卡与通用AE记录一致性待核实",
+          "basis": "联系卡信息一览表15—30天标志应与通用不良事件一览表同剂次同阶段记录一致"
+        }
+      ]
+    },
+    "20_contact_med_mismatch": {
+      "rule": "20",
+      "label": "联系卡与合并用药不一致",
+      "default_severity": "轻微",
+      "default_clauses": [
+        {
+          "id": "三(三)4(4)",
+          "summary": "联系卡与合并用药记录一致性待核实",
+          "basis": "联系卡信息一览表15—30天标志应与合并用药一览表同剂次同阶段记录一致"
+        }
+      ]
+    },
+    "20_contact_cvac_mismatch": {
+      "rule": "20",
+      "label": "联系卡与合并疫苗不一致",
+      "default_severity": "轻微",
+      "default_clauses": [
+        {
+          "id": "三(三)4(4)",
+          "summary": "联系卡与合并疫苗记录一致性待核实",
+          "basis": "联系卡信息一览表15—30天标志应与合并疫苗一览表同剂次同阶段记录一致"
+        }
+      ]
+    }
+  }
+}

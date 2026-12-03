@@ -1,0 +1,22 @@
+{
+  "source": "格式示例，无医学参考值",
+  "group_tables": {
+    "1A": "6"
+  },
+  "tables": {
+    "6": {
+      "title": "示例组",
+      "symptoms": {
+        "示例症状甲": {
+          "range_original": "—",
+          "source_row": 1,
+          "source_symptom": "示例症状甲"
+        }
+      }
+    },
+    "11": {
+      "title": "其他分组占位",
+      "symptoms": {}
+    }
+  }
+}

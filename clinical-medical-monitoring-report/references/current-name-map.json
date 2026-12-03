@@ -1,0 +1,12 @@
+{
+  "示例症状甲（短暂）": {
+    "name": "示例症状甲",
+    "reason": "虚构名称归并示例",
+    "review": "agent-reviewed"
+  },
+  "示例症状乙": {
+    "name": "示例症状乙",
+    "reason": "虚构名称归并示例",
+    "review": "agent-reviewed"
+  }
+}

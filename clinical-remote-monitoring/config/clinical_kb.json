@@ -1,0 +1,62 @@
+{
+  "version": "3.0.0",
+  "description": "临床远程监查声明式医学知识库（Clinical Knowledge Base）：集中维护征集性症状、纯实验室检验异常、剂型与给药途径兼容矩阵、儿科可口服注射液、有效成分质量计量安全阈值、常规长期营养补充剂、模糊药名规则与 R5-A2 相关性收窄策略。修改临床口径仅需更新此配置。",
+  "solicited_symptoms": [
+    "疼痛", "触痛", "瘙痒", "硬结", "肿胀", "红晕", "红斑",
+    "发热", "发热（腋温）", "腹泻", "呕吐", "皮疹", "咳嗽",
+    "疲劳", "婴儿哭闹", "精神萎靡", "头痛", "恶心", "肌痛",
+    "寒战", "食欲减退", "关节痛", "超敏反应", "惊厥发作"
+  ],
+  "lab_abnormality_patterns": [
+    "(?:嗜酸性粒细胞|嗜碱性粒细胞|中性粒细胞|淋巴细胞|单核细胞|白细胞|红细胞|血红蛋白|血小板|转氨酶|丙氨酸氨基转移酶|天门冬氨酸氨基转移酶|氨基转移酶|胆红素|肌酐|尿素氮|尿素|尿酸|血糖|血钾|血钠|血钙|C反应蛋白|降钙素原|尿蛋白|尿白细胞|尿红细胞|尿潜血|尿糖|尿酮体).{0,8}(?:计数|百分比|比值|水平|浓度)?(?:升高|降低|偏高|偏低|异常|阳性)",
+    "^(?:ALT|AST|WBC|RBC|HGB|PLT|CRP|PCT)\\s*(?:升高|降低|偏高|偏低|异常|阳性)$"
+  ],
+  "dosage_form_taxonomy": {
+    "inhalation_form_regex": "吸入用|雾化吸入|雾化液|吸入剂|气雾剂",
+    "liquid_form_regex": "(?<!干)混悬液|口服液|糖浆|滴剂|喷雾剂|溶液|合剂|乳剂|滴鼻液|滴眼液",
+    "oral_form_regex": "干混悬剂|(?<!干)混悬液|口服液|糖浆|胶囊|颗粒|咀嚼片|泡腾片|含片|滴丸|片|丸|散",
+    "topical_form_regex": "脐贴|贴剂|贴|软膏|乳膏|凝胶|搽剂|洗剂|外用溶液|膏药|膏",
+    "inject_form_regex": "注射液|注射用|粉针",
+    "oral_capable_injectables_regex": "氯化钾注射液|硫酸镁注射液|维生素[kK]1注射液|庆大霉素注射液|葡萄糖注射液|氯化钠注射液",
+    "inject_compatible_other_route_regex": "微量泵入|微泵|泵入|静推|静滴|静脉|肌注|肌肉|皮下|皮内|雾化|吸入",
+    "inhalation_compatible_route_regex": "雾化|吸入",
+    "non_oral_route_regex": "外用|外敷|外涂|涂抹|注射|肌注|肌肉|静滴|静脉|皮下|皮内|滴眼|滴鼻|雾化|灌肠|推拿",
+    "non_topical_route_regex": "口服|含服|吞服|注射|肌注|静滴|静脉|雾化",
+    "non_inject_route_regex": "口服|外用|外敷|涂抹|灌肠|推拿",
+    "mass_unit_valid_liquids_regex": "氯化钾口服溶液|乳果糖口服溶液",
+    "liquid_active_mass_safe_ceilings_mg": {
+      "布洛芬混悬液": 200.0,
+      "布洛芬混悬滴剂": 100.0,
+      "对乙酰氨基酚混悬滴剂": 200.0,
+      "对乙酰氨基酚口服溶液": 250.0
+    }
+  },
+  "routine_supplements_regex": "维生素\\s*(?:AD|D|D3|A|C|B\\d*)|伊可新|鱼肝油|碳酸钙|葡萄糖酸钙|乳酸钙|醋酸钙|螯合钙|DHA|钙铁锌",
+  "vague_drug_name_regex": "^(?:肌注药物|口服药物|静脉药物|静滴药物|退烧药|退热药|消炎药|消炎针|止咳药|感冒药|抗病毒药|抗菌药|自配药|中药|中成药|不明|未知)$|抑菌喷剂|口腔喷剂|(?:^|[^a-zA-Z])(?:VB\\d+|VC|VD\\d*|VA|VE)(?![a-zA-Z])",
+  "nonstandard_unit_regex": "wiu|%|％",
+  "r5a2_policy": {
+    "window_days_max": 7,
+    "negative_causalities": ["无关", "肯定无关", "可能无关"],
+    "strictly_unrelated_causalities": ["无关", "肯定无关"],
+    "min_grade_for_nonsolicited_possibly_unrelated": 3,
+    "always_include_sae": true,
+    "always_include_solicited_or_local": true
+  },
+  "subagent_workbooks": {
+    "subagent_A": {
+      "role": "确定性核查子智能体（卡片/随访/日期结构核查员）",
+      "rules": ["02", "03", "08", "13", "18", "19", "20"],
+      "reference_doc": "references/rules-cross.md"
+    },
+    "subagent_B": {
+      "role": "AE与跨表完整性医学复核子智能体",
+      "rules": ["01", "04", "05", "06", "07", "14", "15", "17"],
+      "reference_doc": "references/rules-ae.md"
+    },
+    "subagent_C": {
+      "role": "合并用药与疫苗药学复核子智能体",
+      "rules": ["09", "10", "11", "12", "16"],
+      "reference_doc": "references/rules-med.md"
+    }
+  }
+}
